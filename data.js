@@ -1591,9 +1591,9 @@ window.ACTS=[
       "price" : 77,
       "priceNote" : "230 euro per boot, gedeeld door 3. Start 11:15.",
       "priceUnit" : "per persoon",
-      "rating" : 4.3,
+      "rating" : null,
       "recommended" : true,
-      "reviews" : 1,
+      "reviews" : null,
       "season" : "15 maart t/m 31 oktober",
       "source" : "BoatBooker",
       "stop" : "Koman",
@@ -1636,11 +1636,11 @@ window.ACTS=[
       "must" : true,
       "name" : "Quad bij de Blue Eye",
       "photo" : {
-         "alt" : "Quads op een modderpad, ter illustratie",
-         "author" : "Jtepace",
+         "alt" : "Quad op een heuvel, ter illustratie",
+         "author" : "BLM Idaho",
          "file" : "img/act-quad-blue-eye.jpg",
-         "license" : "CC BY-SA 4.0",
-         "source" : "https://commons.wikimedia.org/wiki/File:ATV_Adventure_at_Mt_Mayon,_Albay,_Philippines.jpg"
+         "license" : "publiek domein",
+         "source" : "https://commons.wikimedia.org/wiki/File:BLMIdaho_(23127455386).jpg"
       },
       "price" : 64,
       "priceNote" : "Stand december 2026, omgerekend uit dollars.",
@@ -1675,7 +1675,7 @@ window.ACTS=[
       "rating" : 5,
       "recommended" : true,
       "reviews" : 274,
-      "season" : "Vaart alleen bij rustige zee",
+      "season" : "Vaart in april nog navragen",
       "source" : "Tripadvisor",
       "stop" : "Himarë",
       "url" : "https://sites.google.com/view/himarabeachhoppingtours/tour-itineraries"
@@ -1791,7 +1791,7 @@ window.ACTS=[
    {
       "approx" : true,
       "aprilStatus" : "goed",
-      "description" : "Een rit door de bergen, daarna eten van eigen land. Ook voor beginners.",
+      "description" : "Een rit door de bergen, daarna eten van eigen land.",
       "duration" : "3 uur",
       "guide" : true,
       "id" : "paardrijden",
@@ -1918,7 +1918,7 @@ window.ACTS=[
       "rating" : 4.9,
       "recommended" : false,
       "reviews" : 924,
-      "season" : "Vaart alleen bij rustige zee",
+      "season" : "Vaart in april nog navragen",
       "source" : "GetYourGuide",
       "stop" : "Himarë",
       "url" : "https://www.getyourguide.com/himare-l123165/himara-pirate-s-cave-tour-beaches-swimming-snorkeling-t1026687/"
@@ -1926,7 +1926,7 @@ window.ACTS=[
    {
       "approx" : false,
       "aprilStatus" : "goed",
-      "description" : "Hier maken ze met de hand maskers voor het carnaval van Venetië.",
+      "description" : "Hier maken ze maskers voor het carnaval van Venetië.",
       "duration" : "30 minuten",
       "guide" : true,
       "id" : "maskers",
