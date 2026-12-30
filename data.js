@@ -899,7 +899,7 @@ window.STAYS=[
       "reviews" : 75,
       "score" : 9.5,
       "stop" : "shkoder",
-      "totalEurPerNight" : 67,
+      "totalEurPerNight" : 62,
       "type" : "Appartement",
       "url" : "https://www.booking.com/hotel/al/city-apartment-101.en-gb.html",
       "why" : "3 badkamers, garage onder het gebouw"
