@@ -23,10 +23,10 @@ const stay = (b) => {
 const spot = (id) => { const [q, a] = SPOT[id]; return {n:T.names[id], a:a || q, q}; };
 const legs = [...T.variants[full].map((k, i) => { const d = T.days[k]; return {h:`Dag ${i + 1}`, t:d.t, date:add(S.dep, i), walk:!d.h, p:[...d.stops.map(spot), stay(d.bed)]}; }),
   {h:'Vertrek', t:'Naar de luchthaven', date:S.ret, p:[spot('tia')]}];
-const maps = (l) => { const p = l.p.filter((x) => !TE_VOET.includes(x.q)).map((x) => encodeURIComponent(x.q)), w = p.slice(0, -1); return `https://www.google.com/maps/dir/?api=1&travelmode=${l.walk ? 'walking' : 'driving'}&destination=${p[p.length - 1]}${w.length ? '&waypoints=' + w.join('%7C') : ''}`; };
+const maps = (l) => { if (l.p.length === 1 && l.p[0].q === TE_VOET[0]) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(l.p[0].q); const p = l.p.filter((x) => l.p.length === 1 || !TE_VOET.includes(x.q)).map((x) => encodeURIComponent(x.q)), w = p.slice(0, -1); return `https://www.google.com/maps/dir/?api=1&travelmode=${l.walk ? 'walking' : 'driving'}&destination=${p[p.length - 1]}${w.length ? '&waypoints=' + w.join('%7C') : ''}`; };
 const today = iso(new Date()), box = document.getElementById('legs');
 box.innerHTML = legs.map((l, i) => `<article class="leg${l.date === today ? ' on' : ''}"><header><span>${l.h}</span><span>${D(l.date).toLocaleDateString('nl-NL', {weekday:'long', day:'numeric', month:'long'})}</span></header><h2>${esc(l.t)}</h2>
-  <ol>${l.p.map((x, j) => `<li><a href="${esc(maps({p:[x], walk:l.walk}))}" target="_blank" rel="noopener"><b>${esc(x.n)}</b><small>${esc(x.a)}</small></a><button type="button" data-i="${i}" data-j="${j}" aria-label="Kopieer ${esc(x.n)}">Kopieer</button></li>`).join('')}</ol>
+  <ol>${l.p.map((x, j) => `<li><a href="${esc(maps({p:[x], walk:l.walk || TE_VOET.includes(x.q)}))}" target="_blank" rel="noopener"><b>${esc(x.n)}</b><small>${esc(x.a)}</small></a><button type="button" data-i="${i}" data-j="${j}" aria-label="Kopieer ${esc(x.n)}">Kopieer</button></li>`).join('')}</ol>
   <div class="go"><a class="btn" href="${esc(maps(l))}" target="_blank" rel="noopener">Open in Google Maps</a>${l.p.length > 1 ? `<button type="button" class="all" data-i="${i}">Kopieer hele dag</button>` : ''}</div></article>`).join('');
 const copy = async (t) => {
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {

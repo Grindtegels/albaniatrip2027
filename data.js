@@ -1850,7 +1850,7 @@ window.ACTS=[
       "guide" : false,
       "id" : "bloedwraaktoren",
       "must" : false,
-      "name" : "Bloedwraaktoren in Theth",
+      "name" : "Toren van de bloedwraak",
       "photo" : {
          "alt" : "Stenen toren in het dal van Theth",
          "author" : "ViolaCiv",
@@ -2101,12 +2101,6 @@ window.ADVICE={
          "name" : "Corner of Bazaar",
          "place" : "Gjirokastër",
          "sourceUrl" : "https://himara.net/blog/best-restaurants-in-gjirokaster"
-      },
-      {
-         "maps" : "Bocca Restaurant Himarë",
-         "name" : "Bocca Restaurant",
-         "place" : "Himarë",
-         "sourceUrl" : "https://himara.net/blog/best-restaurants-in-himara"
       },
       {
          "maps" : "To Steki sti Gonia Himarë",

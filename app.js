@@ -93,7 +93,7 @@ function flights() {
 function calendar(L) {
   const l = Math.min(8, Math.max(6, L)); $('lens').innerHTML = [6,7,8].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === l}">${n} nachten</button>`).join('');
   const low = {}, vals = [];
-  for (let i = 0; i < 61; i++) { const dep = add(FLIGHTS.start, i), ps = Object.keys(T.airports).map((a) => price(a, dep, l, S.d)).filter(Boolean); low[dep] = {p:ps.length ? Math.min(...ps) : 0, x:blocked(dep, add(dep, l))}; if (low[dep].p && !low[dep].x) vals.push(low[dep].p); }
+  for (let i = 0; i < 61; i++) { const dep = add(FLIGHTS.start, i), ps = Object.keys(T.airports).map((a) => { const k = seen(a, dep, add(dep, l), S.d); return k ? k.fare : price(a, dep, l, S.d); }).filter(Boolean); low[dep] = {p:ps.length ? Math.min(...ps) : 0, x:blocked(dep, add(dep, l))}; if (low[dep].p && !low[dep].x) vals.push(low[dep].p); }
   const lo = Math.min(...vals), hi = Math.max(...vals);
   $('cals').innerHTML = [['2027-04-01',30,'April 2027'],['2027-05-01',31,'Mei 2027']].map(([s, n, t]) => `<div class="cal"><h4>${t}</h4><div>${['ma','di','wo','do','vr','za','zo'].map((x) => `<span>${x}</span>`).join('')}${Array.from({length:n}, (_, i) => { const d = add(s, i), c = low[d], off = !c || !c.p || c.x; return `<button type="button" data-d="${d}" ${i ? '' : `style="grid-column:${(D(d).getDay() + 6) % 7 + 1};--h:${off ? 0 : ((1 - (c.p - lo) / (hi - lo || 1)) ** 2).toFixed(2)}"`} ${i ? `style="--h:${off ? 0 : ((1 - (c.p - lo) / (hi - lo || 1)) ** 2).toFixed(2)}"` : ''} ${off ? 'disabled' : ''} aria-pressed="${d === S.dep}" aria-label="${day(d)}${off ? ', niet beschikbaar' : ', vanaf ' + c.p + ' euro'}"><i>${i + 1}</i><b>${c && c.p ? c.p : ''}</b></button>`; }).join('')}</div></div>`).join('');
 }
@@ -116,12 +116,13 @@ const BOX = {stay:[[677, 92, 4 / 3], [1026, 46, 4 / 3], [1376, 31, 4 / 3], [1725
 const sizes = (p, b) => { const d = (window.DIMS || {})[p.file.slice(4)]; if (!b || !d) return ''; const k = devicePixelRatio > 1 ? Math.sqrt(d[0] / 640) : 1; return ` sizes="${BOX[b].map(([m, w, r]) => `${m ? `(max-width:${m}px) ` : ''}${(w * k * Math.max(1, d[0] / d[1] / r)).toFixed(1)}vw`).join()}" srcset="${esc(p.file.replace('img/', 'img/m/'))} 640w, ${esc(p.file)} ${d[0]}w"`; };
 const img = (p, s = "", t, b) => p ? `<img loading="lazy"${b === 'act' ? ' decoding="async"' : ''}${sizes(p, b)} src="${esc(t ? thumb(p.file) : p.file)}" alt="${esc(p.alt)}" style="object-position:${esc(p.focus || '50% 50%')}">` : s;
 let shown = '';
+const weg = (d, i) => { const c = i ? null : chosen(), k = c && checked(c.ap), m = k && k.out.match(/(\d\d):(\d\d)$/); if (!m) return d.start; const t = Math.ceil((+m[1] * 60 + +m[2] + 75) / 15) * 15; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
 function route() {
-  const p = plan(), key = p.map((d) => d.k).join() + S.dep; if (key === shown) return; shown = key;
+  const p = plan(), key = p.map((d) => d.k).join() + S.dep + weg(p[0], 0); if (key === shown) return; shown = key;
   const km = p.reduce((s, d) => s + (d.h && ROUTES[d.r] ? ROUTES[d.r].km : 0), 0);
   $("routeTitle").textContent = `${p.length} dagen, ${Math.round(km).toLocaleString("nl-NL")} km`;
   $('days').innerHTML = p.map((d, i) => { const R = ROUTES[d.r]; return `<article class="day" data-i="${i}"><header><span>Dag ${i + 1}</span><span>${day(d.date)}</span></header><h3><button type="button" data-go="${i}">${esc(d.t)}</button></h3>
-    <div class="facts">${d.h ? `<span><b>${hm(d.h)}</b> rijden</span><span><b>${Math.round(R ? R.km : 0)} km</b></span>` : '<span><b>Te voet</b></span>'}<span><b>${esc(d.start)}</b> weg</span></div>
+    <div class="facts">${d.h ? `<span><b>${hm(d.h)}</b> rijden</span><span><b>${Math.round(R ? R.km : 0)} km</b></span>` : '<span><b>Te voet</b></span>'}<span><b>${esc(weg(d, i))}</b> weg</span></div>
     <div class="stops">${d.stops.map((s) => { const ph = PH(s)[0]; return `<button type="button" class="stop" data-stop="${s}" data-i="${i}">${img(ph, `<div class="noimg">${FX.cross()}</div>`, true)}<div><b>${esc(T.names[s])}</b></div></button>`; }).join('')}</div>
     <button type="button" class="bed" data-bed="${d.bed}" data-i="${i}"><span>Accommodatie: ${esc(T.bedName[d.bed])}</span><span aria-hidden="true">→</span></button></article>`; }).join('');
   MAP.set(p);

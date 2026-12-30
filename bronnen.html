@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bronnen · Albania Trip 2027</title>
-<link rel="stylesheet" href="fonts/fonts.css?v=18a7c882"><link rel="stylesheet" href="fx.css?v=18a7c882"><link rel="stylesheet" href="style.css?v=18a7c882"><link rel="stylesheet" href="logo.css?v=18a7c882"></head>
+<link rel="stylesheet" href="fonts/fonts.css?v=6ae0d545"><link rel="stylesheet" href="fx.css?v=6ae0d545"><link rel="stylesheet" href="style.css?v=6ae0d545"><link rel="stylesheet" href="logo.css?v=6ae0d545"></head>
 <body><main class="band"><p><a href="./">← Albania Trip 2027</a></p><div id="credits" style="margin-top:32px"></div></main>
-<script src="data.js?v=18a7c882"></script><script>
+<script src="data.js?v=6ae0d545"></script><script>
 const $ = (id) => document.getElementById(id), {PHOTOS, CARS, ACTS} = window;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('credits').innerHTML = [...PHOTOS, ...CARS.map((c) => c.photo), ...ACTS.map((a) => a.photo)].filter((p) => p && p.source).map((p) => `<p>${esc(p.alt)}: ${esc(p.author)}, ${esc(p.license)}. <a href="${esc(p.source)}" target="_blank" rel="noopener">Bron</a></p>`).join('') + '<p>Kaart: hoogtes van Mapzen Terrain Tiles, wegen © OpenStreetMap, grens van geoBoundaries (publiek domein). Getekend met three.js (MIT).</p><p>Muziek: <a href="https://archive.org/details/beyond-tradition" target="_blank" rel="noopener">Accursed Mountains Ballad</a>, Ilir Bajri (publiek domein).</p><p>Openingsfoto: Theth National Park, Leeturtle, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Theth_National_Park_11.jpg" target="_blank" rel="noopener">Bron</a></p><p>Foto’s zijn verkleind; de openingsfoto is zwart-wit gemaakt en de lucht is zwart.</p><p>Routes: OSRM.</p>';
