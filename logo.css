@@ -19,8 +19,8 @@
 .top .logo .lijn l-o:nth-child(n+10){display:none}}
 @media(min-width:400px) and (max-width:417px){.top .logo{--c:12px;--r:9px}}
 @media(min-width:418px) and (max-width:620px){.top .logo{--c:13px;--r:10px}}
-@media(max-width:389px){.top .logo{--c:10px;--g:3px;gap:7px}}
-@media(max-width:371px){.top .logo{--c:9px;--r:7px}.top .logo .lijn l-o:nth-child(n+9){display:none}}
+@media(max-width:389px){.top .logo{--c:10px;--g:3px;gap:7px}.top .logo .lijn l-o:nth-child(n+6){display:none}}
+@media(max-width:371px){.top .logo{--c:9px;--r:7px}.top .logo .lijn l-o:nth-child(n+6){display:none}}
 @media(max-width:355px){.top .logo{--c:8px;--r:6px;gap:6px}.top .logo .vlag{width:30px;height:15px}.top .logo .lijn l-o:first-child{display:none}}
 @media(max-width:335px){.top .logo{--c:7px;gap:5px}.top .logo .vlag{width:24px;height:12px}.top .logo .lijn l-o:nth-child(-n+2){display:none}}
 @media(prefers-reduced-motion:reduce){.top .logo .lijn l-o{animation:none}}
